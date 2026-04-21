@@ -1,0 +1,53 @@
+{
+  "task": "image_editing",
+  
+  "edit_instructions": {
+    "operation": "object_replacement",
+    "target_object": "sewing machine in the original image",
+    "replacement_source": "second reference image (provided separately)",
+
+    "strict_rules": [
+      "DO NOT modify the person, pose, hands, face, or expression",
+      "DO NOT change background, lighting, or environment",
+      "ONLY replace the sewing machine",
+      "Preserve original composition and framing exactly"
+    ]
+  },
+
+  "reference_handling": {
+    "mode": "strict_match",
+    "description": "Replicate the sewing machine from the second image with 100% fidelity (brand, proportions, colors, textures, logos, materials)",
+    "no_interpretation": true
+  },
+
+  "integration_requirements": {
+    "perspective_matching": "Match angle and orientation of the original machine in the scene",
+    "scale_matching": "Match exact size relative to hands and table",
+    "lighting_matching": "Adapt lighting of the replacement machine to the scene (warm indoor lighting, soft shadows)",
+    "shadow_generation": "Generate realistic contact shadows on the table",
+    "occlusion_handling": "Respect hand overlap and fabric interaction",
+    "color_consistency": "Match scene color grading (warm tones, slight green background cast)"
+  },
+
+  "scene_constraints": {
+    "keep_original": [
+      "woman",
+      "hands position",
+      "fabric",
+      "table",
+      "background",
+      "depth of field"
+    ],
+    "camera": {
+      "angle": "unchanged from original image",
+      "focus": "same focal plane as original machine"
+    }
+  },
+
+  "quality": {
+    "photorealism": "high",
+    "blending": "seamless",
+    "artifacts": "none",
+    "edges": "natural, no cutout look"
+  }
+}
